@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>日日｜健康儀表板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主要導覽">
+      <a class="brand" href="#overview" aria-label="日日首頁">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 20.5c3.8-8 7.7-11 11.5-9.5 3.4 1.3 4.8 5.3 7 6.5M8 24c4.7-4.1 8.6-5.3 11.6-3.7 2 1.1 3.3 3.2 4.4 5.7"/><circle cx="8" cy="9" r="2.3"/></svg></span>
+        <span class="brand-name">日日<span class="brand-dot">.</span><small>BETTER, DAILY</small></span>
+      </a>
+      <div class="nav-caption">工作空間</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#overview" data-section="overview"><span class="nav-icon">◫</span>今日總覽</a>
+        <a class="nav-link" href="#movement" data-section="movement"><span class="nav-icon">↗</span>運動紀錄</a>
+        <button class="nav-link" type="button" data-open="goals"><span class="nav-icon">◎</span>目標設定</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-tip"><span class="tip-spark">✳</span><p>每一點進步<br>都值得被記錄。</p><span class="tip-caption">慢慢來，也很好。</span></div>
+      <div class="profile"><div class="avatar">Y</div><div><b>我的健康計畫</b><span>個人空間</span></div><span class="profile-more">···</span></div>
+    </aside>
+
+    <main id="mainContent" class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">健康管理 <span>/</span> <b id="currentSectionLabel">今日總覽</b></div>
+        <div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="button button-soft top-record-button" type="button" data-open="meal"><span class="button-plus">＋</span>記錄飲食</button><button class="button button-primary top-record-button" type="button" data-open="workout"><span class="button-plus">＋</span>記錄運動</button><button class="icon-button" aria-label="通知" title="通知">♧<i></i></button><div class="top-avatar">Y</div></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="content-view" id="overview" data-view-panel="overview">
+        <section class="welcome-row">
+          <div><div class="eyebrow"><span class="live-dot"></span>你的健康節奏</div><h1>早安，今天也為自己<span>留一點時間。</span></h1><p class="welcome-sub">一點點持續，會慢慢變成很大的改變。</p></div>
+        </section>
+
+        <section class="stats-grid" aria-label="今日摘要">
+          <article class="stat-card energy-card">
+            <div class="card-heading"><div><span class="card-kicker">今日熱量</span><h2>攝取與消耗</h2></div><span class="round-icon peach">✳</span></div>
+            <div class="energy-content">
+              <div class="calorie-ring" id="calorieRing" role="img" aria-label="今日攝取熱量進度"><div class="ring-inner"><strong id="calorieValue">1,240</strong><span>已攝取 kcal</span></div></div>
+              <div class="energy-details"><div class="detail-line"><span class="detail-dot intake-dot"></span><span>攝取</span><b><span id="intakeValue">1,240</span><small> kcal</small></b></div><div class="detail-line"><span class="detail-dot burn-dot"></span><span>運動消耗</span><b><span id="burnValue">360</span><small> kcal</small></b></div><div class="detail-divider"></div><div class="remaining"><span>每日目標</span><b><span id="calorieGoalValue">2,000</span><small> kcal</small></b></div><div class="remaining-note" id="remainingNote">還有 760 kcal 可安排</div></div>
+            </div>
+            <div class="card-foot"><span class="foot-icon">↗</span>運動消耗另列，目標已含日常活動量估算</div>
+          </article>
+
+          <article class="stat-card nutrition-card">
+            <div class="card-heading"><div><span class="card-kicker">營養目標</span><h2>今天吃得均衡嗎？</h2></div><button class="more-button" type="button" data-open="goals" aria-label="編輯營養目標">···</button></div>
+            <div class="macro-list">
+              <div class="macro-row"><div class="macro-top"><span class="macro-name"><i class="macro-dot protein"></i>蛋白質</span><span><b id="proteinValue">58</b><em> / <span id="proteinGoalValue">110</span> g</em></span></div><div class="progress-track"><span class="progress-fill protein-fill" id="proteinBar"></span></div></div>
+              <div class="macro-row"><div class="macro-top"><span class="macro-name"><i class="macro-dot carbs"></i>碳水化合物</span><span><b id="carbsValue">128</b><em> / <span id="carbsGoalValue">220</span> g</em></span></div><div class="progress-track"><span class="progress-fill carbs-fill" id="carbsBar"></span></div></div>
+              <div class="macro-row"><div class="macro-top"><span class="macro-name"><i class="macro-dot fat"></i>脂肪</span><span><b id="fatValue">41</b><em> / <span id="fatGoalValue">65</span> g</em></span></div><div class="progress-track"><span class="progress-fill fat-fill" id="fatBar"></span></div></div>
+            </div>
+            <div class="card-foot"><span class="balance-chip">✦ 均衡進行中</span><button class="text-button" type="button" data-open="goals">調整目標 <span>→</span></button></div>
+          </article>
+        </section>
+
+        <section class="overview-bottom-grid">
+          <article class="panel meal-panel">
+            <div class="panel-heading"><div><span class="card-kicker">NUTRITION</span><h2>飲食紀錄</h2></div></div>
+            <div class="meal-list" id="mealList"></div>
+          </article>
+        </section>
+        </section>
+
+        <section class="content-view hidden" id="movement" data-view-panel="movement">
+          <section class="welcome-row movement-welcome">
+            <div><div class="eyebrow"><span class="live-dot"></span>TRAINING LOG</div><h1>運動紀錄<span>，看見每一步累積。</span></h1><p class="welcome-sub">掌握近期活動、長期進度和本週的小目標。</p></div>
+          </section>
+          <section class="middle-grid">
+            <article class="panel activity-panel">
+              <div class="panel-heading"><div><span class="card-kicker">MOVEMENT</span><h2>運動累積</h2></div><div class="period-switch" aria-label="運動累積區間"><button class="period active" type="button" data-range="week" aria-pressed="true">每週</button><button class="period" type="button" data-range="month" aria-pressed="false">每月</button><button class="period" type="button" data-range="all" aria-pressed="false">自開始以來</button></div></div>
+              <div class="activity-summary"><div><strong id="rangeMinutes">215</strong><span>分鐘</span><small id="activityRangeLabel">本週運動時間</small></div><div class="summary-divider"></div><div><strong id="rangeSessions">4</strong><span> 次</span><small id="sessionRangeLabel">本週完成活動</small></div><div class="summary-insight"><span class="insight-arrow">↗</span><b id="rangeInsight">持續累積中</b><small id="rangeInsightNote">保持你的節奏</small></div></div>
+              <div class="chart-area"><div class="chart-ylabels" id="chartYLabels"><span>90</span><span>60</span><span>30</span><span>0</span></div><div class="chart-main" id="chartMain"><div class="chart-grid"><i></i><i></i><i></i><i></i></div><div class="bars" id="weekChart" aria-label="每週運動分鐘數"></div></div></div>
+              <div class="chart-legend"><span><i class="legend-dot"></i><span id="chartLegendLabel">每日運動時間</span></span><span class="chart-goal" id="chartRangeLabel">依所選區間累積</span></div>
+            </article>
+
+            <article class="panel goals-panel">
+              <div class="panel-heading"><div><span class="card-kicker">YOUR FOCUS</span><h2>本週小目標</h2></div><button class="more-button" type="button" data-open="goals" aria-label="編輯本週目標">···</button></div>
+              <div class="goal-feature"><div class="goal-icon goal-green">↗</div><div class="goal-text"><b>累積運動時間</b><span>每週 <strong id="weeklyGoalValue">300</strong> 分鐘</span><div class="goal-progress"><span id="weeklyProgress"></span></div></div><div class="goal-fraction"><b id="goalMinutes">215</b><span> / <span id="goalTotal">300</span></span></div></div>
+              <div class="goal-feature"><div class="goal-icon goal-orange">♨</div><div class="goal-text"><b>運動次數</b><span>每週 5 次活動</span><div class="goal-progress orange-progress"><span id="sessionProgress"></span></div></div><div class="goal-fraction"><b id="sessionCount">4</b><span> / 5</span></div></div>
+              <div class="goal-note"><span>✳</span><div><b>再一次，就達成目標了</b><small>安排一段喜歡的運動吧</small></div><span class="note-arrow">↗</span></div>
+            </article>
+          </section>
+          <section class="movement-records panel records-panel">
+            <div class="panel-heading"><div><span class="card-kicker">TODAY</span><h2>今日運動</h2></div></div>
+            <div class="record-list" id="recordList"></div>
+          </section>
+        </section>
+        <footer class="page-footer"><span>日日 <i>·</i> Better, daily</span><span>你的紀錄只屬於你</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="workoutDialog" class="app-dialog">
+    <form id="workoutForm" method="dialog">
+      <div class="dialog-top"><div class="dialog-icon workout-dialog-icon">↗</div><button class="close-button" type="button" data-close aria-label="關閉">×</button></div>
+      <span class="card-kicker">MOVEMENT</span><h2 id="workoutDialogTitle">記錄一場運動</h2><p class="dialog-copy">每一次活動都算數，記下今天的努力。</p>
+      <label>運動項目<select name="activity" id="activitySelect"><option value="跑步" data-met="9.8">跑步</option><option value="快走" data-met="4.3">快走</option><option value="騎自行車" data-met="7.5">騎自行車</option><option value="重量訓練" data-met="5">重量訓練</option><option value="瑜伽" data-met="3">瑜伽</option><option value="游泳" data-met="8">游泳</option><option value="其他活動" data-met="5">其他活動</option></select></label>
+      <label>紀錄名稱<input name="recordName" type="text" maxlength="45" placeholder="例如：晨間慢跑"></label>
+      <label>運動時間<input name="duration" type="number" min="1" max="600" value="30" required><small>分鐘</small></label>
+      <label>消耗熱量<input name="calories" type="number" min="0" max="5000" step="1" required><small>kcal</small></label>
+      <div class="estimate-box"><span>依運動強度與個人體重估算</span><b id="estimateCalories">約 147 kcal</b><button type="button" id="recalculateWorkoutCalories">套用估算</button><small>估算值可手動調整</small></div>
+      <div class="workout-profile-note"><span id="workoutWeightNote">使用目標設定中的目前體重</span><button type="button" data-open="goals">個人資料設定</button></div>
+      <button class="button button-primary button-full" id="saveWorkoutButton" type="submit">儲存運動紀錄 <span>→</span></button>
+      <button class="button button-danger button-full hidden" type="button" id="deleteWorkoutButton">刪除這筆運動紀錄</button>
+    </form>
+  </dialog>
+
+  <dialog id="mealDialog" class="app-dialog">
+    <form id="mealForm" method="dialog">
+      <div class="dialog-top"><div class="dialog-icon meal-dialog-icon">◉</div><button class="close-button" type="button" data-close aria-label="關閉">×</button></div>
+      <span class="card-kicker">NUTRITION</span><h2 id="mealDialogTitle">記錄飲食</h2><p class="dialog-copy">搜尋常見食物，或自行輸入營養資訊。</p>
+      <div class="meal-tabs"><button type="button" class="meal-tab active" data-meal-tab="search">搜尋食物</button><button type="button" class="meal-tab" data-meal-tab="manual">手動輸入</button></div>
+      <div class="meal-mode" id="searchMode"><label>搜尋食物<input id="foodSearch" type="search" placeholder="例如：雞胸肉、香蕉" autocomplete="off"></label><div class="food-results" id="foodResults"></div><div id="selectedFood" class="selected-food hidden"></div></div>
+      <div class="meal-mode hidden" id="manualMode"><label>餐點名稱<input name="mealName" type="text" placeholder="例如：自製蔬菜蛋餅" maxlength="45"></label><div class="form-row"><label>熱量<input name="calories" type="number" min="0" max="5000" step="1" placeholder="320"></label><label>蛋白質<input name="protein" type="number" min="0" max="500" step="0.1" placeholder="18"><small>克</small></label></div><div class="form-row"><label>碳水化合物<input name="carbs" type="number" min="0" max="1000" step="0.1" placeholder="35"><small>克</small></label><label>脂肪<input name="fat" type="number" min="0" max="500" step="0.1" placeholder="12"><small>克</small></label></div><div class="form-row"><label>份量<input name="serving" type="text" maxlength="24" placeholder="例如：1 份"></label><label>餐別<select name="mealType"><option>午餐</option><option>早餐</option><option>晚餐</option><option>點心</option></select></label></div><button class="button button-primary button-full" type="button" id="saveManualMeal">新增飲食紀錄 <span>→</span></button><button class="button button-danger button-full hidden" type="button" id="deleteMealButton">刪除這筆飲食紀錄</button></div>
+      <p class="food-hint">食品營養為一般估值，實際數值依份量與品牌而異。</p>
+    </form>
+  </dialog>
+
+  <dialog id="goalsDialog" class="app-dialog goals-dialog">
+    <form id="goalsForm" method="dialog">
+      <div class="dialog-top"><div class="dialog-icon goals-dialog-icon">◎</div><button class="close-button" type="button" data-close aria-label="關閉">×</button></div>
+      <span class="card-kicker">YOUR PLAN</span><h2>設定個人目標</h2><p class="dialog-copy">填入基本資料，取得每日熱量與營養素建議。</p>
+      <div class="goal-section-title"><span>01</span><b>個人資料</b><small>用於估算每日需求</small></div>
+      <div class="form-row"><label>公式參考<select name="sex"><option value="female">女性</option><option value="male">男性</option><option value="average" selected>不指定（取平均）</option></select></label><label>年齡<input name="age" type="number" min="18" max="100" placeholder="例如 28"><small>歲</small></label></div>
+      <div class="form-row"><label>身高<input name="height" type="number" min="130" max="220" placeholder="例如 165"><small>公分</small></label><label>目前體重<input name="weight" type="number" min="30" max="250" step="0.1" placeholder="例如 60"><small>公斤</small></label></div>
+      <div class="form-row"><label>體重方向<select name="direction"><option value="lose">減脂</option><option value="maintain" selected>維持</option><option value="gain">增肌／增重</option></select></label><label>活動量<select name="activity"><option value="1.2">久坐為主</option><option value="1.375" selected>輕度活動</option><option value="1.55">中度活動</option><option value="1.725">高度活動</option></select></label></div>
+      <label>目標體重（選填）<input name="targetWeight" type="number" min="30" max="250" step="0.1" placeholder="留空則以目前體重估算"><small>公斤</small></label>
+      <button class="button button-soft button-full calculate-button" type="button" id="calculateGoals">計算我的建議 <span>✳</span></button>
+      <div class="suggestion-panel hidden" id="suggestionPanel" aria-live="polite">
+        <div class="suggestion-header"><div><span class="card-kicker">DAILY RECOMMENDATION</span><b>你的每日建議</b></div><span class="suggestion-spark">✳</span></div>
+        <div class="suggestion-calories"><strong id="suggestedCalories">—</strong><span>kcal / 日</span></div>
+        <div class="suggestion-macros"><span>蛋白質 <b id="suggestedProtein">—</b> g</span><span>碳水 <b id="suggestedCarbs">—</b> g</span><span>脂肪 <b id="suggestedFat">—</b> g</span></div>
+        <p id="suggestionMethod">依基礎代謝、活動量與目標方向估算</p>
+        <button class="button button-primary button-full" type="button" id="applySuggestion">套用這組建議 <span>→</span></button>
+      </div>
+      <div class="goal-section-title goal-section-spaced"><span>02</span><b>每日與每週目標</b><small>可在套用建議後自行微調</small></div>
+      <label>每日熱量目標<input name="calories" type="number" min="1000" max="6000" value="2000"><small>kcal</small></label>
+      <div class="form-row"><label>蛋白質<input name="protein" type="number" min="20" max="400" value="110"><small>克 / 日</small></label><label>碳水化合物<input name="carbs" type="number" min="20" max="800" value="220"><small>克 / 日</small></label></div>
+      <div class="form-row"><label>脂肪<input name="fat" type="number" min="15" max="300" value="65"><small>克 / 日</small></label><label>每週運動時間<input name="minutes" type="number" min="30" max="2000" value="300"><small>分鐘</small></label></div>
+      <p class="goal-method-note">建議值以 Mifflin–St Jeor 基礎代謝公式估算，作為日常規劃參考。</p>
+      <button class="button button-primary button-full" type="submit">儲存目標 <span>→</span></button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

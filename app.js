@@ -146,8 +146,8 @@ Object.assign(translations.en, {
 Object.assign(translations.ja, {
   "YOUR PERSONAL WELLNESS SPACE":"あなたの健康管理スペース", "登入你的個人空間":"個人スペースにログイン", "使用 Google 帳號登入，開始記錄專屬於你的健康計畫。":"Googleアカウントでログインして、自分の健康プランを記録しましょう。", "使用 Google 登入":"Googleでログイン", "登入後，你的資料會與其他使用者分開保存。":"ログイン後、データは他のユーザーと分けて保存されます。", "Firebase 尚未設定完成，請填入 Firebase 網頁應用程式設定。":"Firebaseの設定が未完了です。ウェブアプリの設定を入力してください。", "雲端同步失敗，資料暫存在這台裝置":"クラウド同期に失敗しました。この端末に変更を保存しています。", "正在以 Google 帳號登入…":"Googleでログインしています…", "此網站網域尚未加入 Firebase 授權網域。":"このウェブサイトのドメインはFirebaseの承認済みドメインに登録されていません。", "Google 登入失敗，請再試一次。":"Googleログインに失敗しました。もう一度お試しください。", "Firebase 初始化失敗，請確認 Firebase 設定。":"Firebaseを初期化できません。設定を確認してください。", "尚未連接 Firebase 專案。填入網頁應用程式設定後即可登入。":"Firebaseプロジェクトが接続されていません。ウェブアプリの設定を入力してください。", "正在載入這個帳號的資料…":"アカウントのデータを読み込んでいます…", "無法載入這個帳號的資料，請檢查網路與資料庫設定後重新載入。":"アカウントのデータを読み込めません。ネットワークとデータベースの設定を確認して再読み込みしてください。", "目前使用此帳號在這台裝置上儲存的資料，雲端暫時無法連線。":"クラウドに接続できないため、この端末に保存されたアカウントデータを使用しています。", "Google 使用者":"Googleユーザー", "登出":"ログアウト", "個人空間":"マイスペース"
 });
-Object.assign(translations.en, { "個人化":"Personalization", "攝取 − 運動消耗":"Intake − exercise burn", "差值":"net" });
-Object.assign(translations.ja, { "個人化":"カスタマイズ", "攝取 − 運動消耗":"摂取 − 運動消費", "差值":"差分" });
+Object.assign(translations.en, { "個人化":"Personalization", "盈餘":"Surplus", "缺口":"Deficit", "平衡":"Balanced" });
+Object.assign(translations.ja, { "個人化":"カスタマイズ", "盈餘":"余剰", "缺口":"不足", "平衡":"均衡" });
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 const number = (value) => Number(value || 0);
@@ -270,9 +270,12 @@ function render() {
   const intakeCalories = number(state.intake.calories);
   const burnCalories = number(state.burn);
   const netCalories = intakeCalories - burnCalories;
+  const balanceLabel = netCalories > 0 ? "盈餘" : netCalories < 0 ? "缺口" : "平衡";
   const calorieOver = intakeCalories > calorieGoal;
   document.body.classList.toggle("calorie-over", calorieOver);
-  $("#netCaloriesValue").textContent = comma(netCalories);
+  $("#balanceLabel").dataset.i18nKey = balanceLabel;
+  $("#balanceLabel").textContent = t(balanceLabel);
+  $("#netCaloriesValue").textContent = comma(Math.abs(netCalories));
   $("#intakeValue").textContent = comma(intakeCalories);
   $("#burnValue").textContent = comma(burnCalories);
   $("#calorieGoalValue").textContent = comma(calorieGoal);
@@ -285,10 +288,10 @@ function render() {
   $("#intakeRing").style.background = `conic-gradient(${intakeColor} 0deg ${intakeAngle}deg,${intakeRest} ${intakeAngle}deg 360deg)`;
   $("#burnRing").style.background = `conic-gradient(#78a986 0deg ${burnAngle}deg,#eaf3ed ${burnAngle}deg 360deg)`;
   const ringLabel = currentLanguage === "en"
-    ? `${comma(intakeCalories)} kcal intake minus ${comma(burnCalories)} kcal exercise burn equals ${comma(netCalories)} kcal net, daily goal ${comma(calorieGoal)} kcal`
+    ? `${comma(intakeCalories)} kcal intake minus ${comma(burnCalories)} kcal exercise burn: ${t(balanceLabel)} ${comma(Math.abs(netCalories))} kcal, daily goal ${comma(calorieGoal)} kcal`
     : currentLanguage === "ja"
-      ? `摂取 ${comma(intakeCalories)} kcal − 運動消費 ${comma(burnCalories)} kcal = 差分 ${comma(netCalories)} kcal、目標 ${comma(calorieGoal)} kcal`
-      : `攝取 ${comma(intakeCalories)} 大卡減去運動消耗 ${comma(burnCalories)} 大卡，差值 ${comma(netCalories)} 大卡，目標 ${comma(calorieGoal)} 大卡`;
+      ? `摂取 ${comma(intakeCalories)} kcal − 運動消費 ${comma(burnCalories)} kcal：${t(balanceLabel)} ${comma(Math.abs(netCalories))} kcal、目標 ${comma(calorieGoal)} kcal`
+      : `攝取 ${comma(intakeCalories)} 大卡減去運動消耗 ${comma(burnCalories)} 大卡：${balanceLabel} ${comma(Math.abs(netCalories))} 大卡，每日目標 ${comma(calorieGoal)} 大卡`;
   $("#calorieRing").setAttribute("aria-label", ringLabel);
   const remaining = state.goals.calories - state.intake.calories;
   $("#remainingNote").textContent = currentLanguage === "en"

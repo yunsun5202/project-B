@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=calorie-rings-20261211">
-  <script type="module" src="app.js?v=calorie-rings-20261211"></script>
+  <link rel="stylesheet" href="styles.css?v=calorie-rings-v2-20261211">
+  <script type="module" src="app.js?v=calorie-rings-v2-20261211"></script>
 </head>
 <body>
   <section class="auth-screen" id="authView" aria-labelledby="authTitle">
@@ -68,7 +68,7 @@
               <div class="calorie-ring" id="calorieRing" role="img" aria-label="今日攝取與運動消耗差值">
                 <div class="calorie-ring-intake" id="intakeRing" aria-hidden="true"></div>
                 <div class="calorie-ring-burn" id="burnRing" aria-hidden="true"></div>
-                <div class="ring-inner"><span class="ring-equation" data-i18n-key="攝取 − 運動消耗">攝取 − 運動消耗</span><strong id="netCaloriesValue">0</strong><span class="ring-unit">kcal <span data-i18n-key="差值">差值</span></span></div>
+                <div class="ring-inner"><span class="ring-equation" id="balanceLabel" data-i18n-key="盈餘">盈餘</span><strong id="netCaloriesValue">0</strong><span class="ring-unit">kcal</span></div>
               </div>
               <div class="energy-details"><div class="detail-line"><span class="detail-dot intake-dot"></span><span>攝取</span><b><span id="intakeValue">1,240</span><small> kcal</small></b></div><div class="detail-line"><span class="detail-dot burn-dot"></span><span>運動消耗</span><b><span id="burnValue">360</span><small> kcal</small></b></div><div class="detail-divider"></div><div class="remaining"><span>每日目標</span><b><span id="calorieGoalValue">2,000</span><small> kcal</small></b></div><div class="remaining-note" id="remainingNote">還有 760 kcal 可安排</div></div>
             </div>

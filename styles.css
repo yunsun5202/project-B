@@ -215,7 +215,7 @@ body[data-theme="yellow"]:not(.calorie-over) .sidebar-tip{background:#f5f0df}bod
   .profile-menu { right: 0; left: auto; bottom: calc(100% + 10px); }
 }
 
-/* Calorie goal rings: intake on the outside, exercise burn on the inside. */
+/* Calorie goal rings: intake inside, exercise burn outside, with touching edges. */
 .calorie-ring {
   background: none;
   box-shadow: none;
@@ -226,14 +226,16 @@ body[data-theme="yellow"]:not(.calorie-over) .sidebar-tip{background:#f5f0df}bod
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
 }
-.calorie-ring-intake { inset: 0; }
-.calorie-ring-burn {
-  inset: 13%;
+.calorie-ring-intake {
+  inset: 6.5%;
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+}
+.calorie-ring-burn {
+  inset: 0;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
 }
 .ring-inner {
   z-index: 1;
@@ -247,7 +249,7 @@ body[data-theme="yellow"]:not(.calorie-over) .sidebar-tip{background:#f5f0df}bod
 }
 .ring-inner .ring-equation {
   color: #77827a;
-  font-size: 7px;
+  font-size: 8px;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -265,21 +267,23 @@ body[data-theme="yellow"]:not(.calorie-over) .sidebar-tip{background:#f5f0df}bod
 
 @media (max-width: 560px) {
   .calorie-ring-intake {
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
-    mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+    inset: 6.5%;
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
   }
   .calorie-ring-burn {
-    inset: 14%;
+    inset: 0;
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
     mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
   }
   .ring-inner { width: 64%; height: 64%; }
   .ring-inner strong { font-size: clamp(14px, 4.8vw, 18px); }
+  .ring-inner .ring-equation { font-size: 8px; }
 }
 
 @media (max-width: 380px) {
   .ring-inner { width: 62%; height: 62%; }
   .ring-inner strong { font-size: 14px; }
-  .ring-inner .ring-equation,
+  .ring-inner .ring-equation { font-size: 7px; }
   .ring-inner .ring-unit { font-size: 6px; }
 }

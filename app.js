@@ -146,6 +146,8 @@ Object.assign(translations.en, {
 Object.assign(translations.ja, {
   "YOUR PERSONAL WELLNESS SPACE":"あなたの健康管理スペース", "登入你的個人空間":"個人スペースにログイン", "使用 Google 帳號登入，開始記錄專屬於你的健康計畫。":"Googleアカウントでログインして、自分の健康プランを記録しましょう。", "使用 Google 登入":"Googleでログイン", "登入後，你的資料會與其他使用者分開保存。":"ログイン後、データは他のユーザーと分けて保存されます。", "Firebase 尚未設定完成，請填入 Firebase 網頁應用程式設定。":"Firebaseの設定が未完了です。ウェブアプリの設定を入力してください。", "雲端同步失敗，資料暫存在這台裝置":"クラウド同期に失敗しました。この端末に変更を保存しています。", "正在以 Google 帳號登入…":"Googleでログインしています…", "此網站網域尚未加入 Firebase 授權網域。":"このウェブサイトのドメインはFirebaseの承認済みドメインに登録されていません。", "Google 登入失敗，請再試一次。":"Googleログインに失敗しました。もう一度お試しください。", "Firebase 初始化失敗，請確認 Firebase 設定。":"Firebaseを初期化できません。設定を確認してください。", "尚未連接 Firebase 專案。填入網頁應用程式設定後即可登入。":"Firebaseプロジェクトが接続されていません。ウェブアプリの設定を入力してください。", "正在載入這個帳號的資料…":"アカウントのデータを読み込んでいます…", "無法載入這個帳號的資料，請檢查網路與資料庫設定後重新載入。":"アカウントのデータを読み込めません。ネットワークとデータベースの設定を確認して再読み込みしてください。", "目前使用此帳號在這台裝置上儲存的資料，雲端暫時無法連線。":"クラウドに接続できないため、この端末に保存されたアカウントデータを使用しています。", "Google 使用者":"Googleユーザー", "登出":"ログアウト", "個人空間":"マイスペース"
 });
+Object.assign(translations.en, { "個人化":"Personalization" });
+Object.assign(translations.ja, { "個人化":"カスタマイズ" });
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 const number = (value) => Number(value || 0);

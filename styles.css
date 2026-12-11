@@ -214,3 +214,72 @@ body[data-theme="yellow"]:not(.calorie-over) .sidebar-tip{background:#f5f0df}bod
   .profile-avatar-button { width: 38px; height: 38px; }
   .profile-menu { right: 0; left: auto; bottom: calc(100% + 10px); }
 }
+
+/* Calorie goal rings: intake on the outside, exercise burn on the inside. */
+.calorie-ring {
+  background: none;
+  box-shadow: none;
+}
+.calorie-ring::before { display: none; }
+.calorie-ring-intake,
+.calorie-ring-burn {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 7px));
+}
+.calorie-ring-intake { inset: 0; }
+.calorie-ring-burn {
+  inset: 13%;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+}
+.ring-inner {
+  z-index: 1;
+  width: 66%;
+  height: 66%;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 50%;
+  background: var(--paper);
+  text-align: center;
+}
+.ring-inner .ring-equation {
+  color: #77827a;
+  font-size: 7px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.ring-inner strong {
+  max-width: 100%;
+  font-size: clamp(15px, 1.65vw, 21px);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.ring-inner .ring-unit {
+  font-size: 7px;
+  line-height: 1.1;
+}
+.ring-unit [data-i18n-key] { font-size: inherit; }
+
+@media (max-width: 560px) {
+  .calorie-ring-intake {
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  }
+  .calorie-ring-burn {
+    inset: 14%;
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  }
+  .ring-inner { width: 64%; height: 64%; }
+  .ring-inner strong { font-size: clamp(14px, 4.8vw, 18px); }
+}
+
+@media (max-width: 380px) {
+  .ring-inner { width: 62%; height: 62%; }
+  .ring-inner strong { font-size: 14px; }
+  .ring-inner .ring-equation,
+  .ring-inner .ring-unit { font-size: 6px; }
+}

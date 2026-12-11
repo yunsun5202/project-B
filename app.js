@@ -566,7 +566,6 @@ function showAuthenticatedApp(user) {
   $("#profileName").textContent = user.displayName || t("Google 使用者");
   $("#profileEmail").textContent = user.email || t("個人空間");
   $("#profileAvatar").textContent = (user.displayName || user.email || "G").trim().charAt(0).toUpperCase();
-  $("#topAvatar").textContent = (user.displayName || user.email || "G").trim().charAt(0).toUpperCase();
   $("#authView").hidden = true;
   $("#appShell").hidden = false;
   ensurePeriodReset();

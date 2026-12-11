@@ -37,7 +37,16 @@
       </nav>
       <div class="sidebar-spacer"></div>
       <div class="sidebar-tip"><span class="tip-spark">✳</span><p>每一點進步<br>都值得被記錄。</p><span class="tip-caption">慢慢來，也很好。</span></div>
-      <div class="profile"><div class="avatar" id="profileAvatar">G</div><div class="profile-copy"><b id="profileName">Google User</b><span id="profileEmail">Personal space</span></div><button class="sign-out-button" id="signOutButton" type="button" aria-label="登出" title="登出">↪</button><button class="profile-settings-button" id="profileSettingsButton" type="button" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.7 1l-.2 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.7-1l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-2l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.7-1l.3-1.5h3l.2 1.5a7.8 7.8 0 0 1 1.7 1l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 2Z"/></svg></button></div>
+      <div class="profile-area">
+        <div class="profile" id="profileMenuContainer">
+          <button class="avatar profile-avatar-button" id="profileAvatar" type="button" aria-label="使用者選單" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu">G</button>
+          <div class="profile-copy"><b id="profileName">Google User</b><span id="profileEmail">Personal space</span></div>
+          <div class="profile-menu" id="profileMenu" role="menu" aria-label="使用者選單" hidden>
+            <button class="sign-out-button" id="signOutButton" type="button" role="menuitem" data-i18n-key="登出">登出</button>
+          </div>
+        </div>
+        <button class="profile-settings-button" id="profileSettingsButton" type="button" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.7 1l-.2 1.5h-3l-.3-1.5a7.8 7.8 0 0 1-1.7-1l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-2l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.7-1l.3-1.5h3l.2 1.5a7.8 7.8 0 0 1 1.7 1l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 2Z"/></svg></button>
+      </div>
     </aside>
 
     <main id="mainContent" class="main-content">

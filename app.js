@@ -542,6 +542,13 @@ function setUserPreferences(uid) {
   currentLanguage = uiPreferences.language;
   document.body.dataset.theme = uiPreferences.theme;
 }
+function setProfileMenuOpen(isOpen, focusItem = false) {
+  const avatarButton = $("#profileAvatar");
+  const menu = $("#profileMenu");
+  avatarButton.setAttribute("aria-expanded", String(isOpen));
+  menu.hidden = !isOpen;
+  if (isOpen && focusItem) $("#signOutButton").focus();
+}
 async function loadUserState(user) {
   const cachedState = localStorage.getItem(userStateStorageKey(user.uid));
   try {
@@ -586,8 +593,30 @@ $("#googleSignInButton").addEventListener("click", async () => {
 });
 $("#signOutButton").addEventListener("click", async () => {
   if (!firebaseAuth) return;
-  await remoteWriteQueue.catch(() => {});
-  await signOut(firebaseAuth);
+  const button = $("#signOutButton");
+  button.disabled = true;
+  try {
+    await remoteWriteQueue.catch(() => {});
+    await signOut(firebaseAuth);
+    setProfileMenuOpen(false);
+  } catch (error) {
+    console.error("Firebase sign-out failed", error);
+    button.focus();
+  } finally {
+    button.disabled = false;
+  }
+});
+$("#profileAvatar").addEventListener("click", () => {
+  setProfileMenuOpen($("#profileMenu").hidden, true);
+});
+document.addEventListener("click", event => {
+  if (!$("#profileMenuContainer").contains(event.target)) setProfileMenuOpen(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !$("#profileMenu").hidden) {
+    setProfileMenuOpen(false);
+    $("#profileAvatar").focus();
+  }
 });
 
 if (!firebaseConfigured || !firebaseAuth || !userDatabase) {
@@ -598,6 +627,7 @@ if (!firebaseConfigured || !firebaseAuth || !userDatabase) {
 } else {
   $("#authSetupHint").classList.add("hidden");
   onAuthStateChanged(firebaseAuth, async user => {
+    setProfileMenuOpen(false);
     $("#appShell").hidden = true;
     $("#authView").hidden = false;
     activeUser = null;
@@ -803,7 +833,7 @@ $$('[data-section]').forEach(link => link.addEventListener("click", event => {
   event.preventDefault(); switchView(link.dataset.section);
 }));
 $(".brand").addEventListener("click", event => { event.preventDefault(); switchView("overview"); });
-$("#profileSettingsButton").addEventListener("click", () => switchView("settings"));
+$("#profileSettingsButton").addEventListener("click", () => { setProfileMenuOpen(false); switchView("settings"); });
 $$('[data-theme-choice]').forEach(button => button.addEventListener("click", () => {
   if (!activeUser) return;
   uiPreferences.theme = button.dataset.themeChoice;

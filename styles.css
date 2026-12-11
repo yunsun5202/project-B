@@ -287,3 +287,134 @@ body[data-theme="yellow"]:not(.calorie-over) .sidebar-tip{background:#f5f0df}bod
   .ring-inner .ring-equation { font-size: 7px; }
   .ring-inner .ring-unit { font-size: 6px; }
 }
+
+/* Give each saved color theme its own clearly visible atmosphere. */
+body[data-theme="yellow"]:not(.calorie-over) {
+  --ink: #493914;
+  --muted: #8c7742;
+  --line: #e7d9ad;
+  --paper: #fffdf5;
+  --bg: #f8f1dc;
+  --green: #92700b;
+  --green-dark: #6f5307;
+  --green-soft: #fff0bb;
+  --lime: #f0c64f;
+  --orange: #b96424;
+  --peach: #ffebce;
+  --blue: #698cb9;
+  --purple: #9879b8;
+  --theme-sidebar: #f7efd4;
+  --theme-sidebar-tip: #f4e8bd;
+  --theme-bar: #d7c27c;
+  --shadow: 0 12px 40px rgba(116, 87, 15, .09);
+}
+body[data-theme="green"]:not(.calorie-over) {
+  --ink: #203b2c;
+  --muted: #728b78;
+  --line: #d4e6d7;
+  --paper: #fbfffb;
+  --bg: #eaf4eb;
+  --green: #18754f;
+  --green-dark: #10563a;
+  --green-soft: #d9f0df;
+  --lime: #c6e66e;
+  --orange: #d27b37;
+  --peach: #fff0df;
+  --blue: #6d91c3;
+  --purple: #927ab5;
+  --theme-sidebar: #eff8ef;
+  --theme-sidebar-tip: #e3f0d9;
+  --theme-bar: #9bc6a4;
+  --shadow: 0 12px 40px rgba(31, 95, 59, .08);
+}
+body[data-theme="blue"]:not(.calorie-over) {
+  --ink: #263850;
+  --muted: #768aa5;
+  --line: #d5e0f0;
+  --paper: #fbfdff;
+  --bg: #eaf1fb;
+  --green: #2d63ae;
+  --green-dark: #214b87;
+  --green-soft: #dce9ff;
+  --lime: #b8d0ff;
+  --orange: #c06c58;
+  --peach: #fae8e4;
+  --blue: #4f7fc1;
+  --purple: #796fc3;
+  --theme-sidebar: #eef4fd;
+  --theme-sidebar-tip: #dfeafb;
+  --theme-bar: #a9c4eb;
+  --shadow: 0 12px 40px rgba(42, 79, 137, .09);
+}
+body[data-theme="orange"]:not(.calorie-over) {
+  --ink: #4a3028;
+  --muted: #987666;
+  --line: #ecd5c7;
+  --paper: #fffaf6;
+  --bg: #f9ece4;
+  --green: #c2532b;
+  --green-dark: #963d20;
+  --green-soft: #ffe1d0;
+  --lime: #ffc887;
+  --orange: #b64925;
+  --peach: #ffdfcc;
+  --blue: #6b88a5;
+  --purple: #a36f91;
+  --theme-sidebar: #fff1e7;
+  --theme-sidebar-tip: #f8e1d2;
+  --theme-bar: #e8ae8c;
+  --shadow: 0 12px 40px rgba(147, 70, 36, .09);
+}
+
+body[data-theme]:not(.calorie-over) .sidebar {
+  background: var(--theme-sidebar);
+  border-color: var(--line);
+}
+body[data-theme]:not(.calorie-over) .topbar {
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  border-color: var(--line);
+}
+body[data-theme]:not(.calorie-over) .stat-card,
+body[data-theme]:not(.calorie-over) .panel {
+  background: var(--paper);
+  border-color: var(--line);
+}
+body[data-theme]:not(.calorie-over) .sidebar-tip { background: var(--theme-sidebar-tip); }
+body[data-theme]:not(.calorie-over) .nav-link.active {
+  background: var(--green-soft);
+  color: var(--green);
+}
+body[data-theme]:not(.calorie-over) .button-primary {
+  background: var(--green);
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--green) 20%, transparent);
+}
+body[data-theme]:not(.calorie-over) .button-primary:hover { background: var(--green-dark); }
+body[data-theme]:not(.calorie-over) .bar-fill { background: var(--theme-bar); }
+body[data-theme]:not(.calorie-over) .bar-fill.today { background: var(--green); }
+body[data-theme]:not(.calorie-over) .goal-progress span { background: var(--green); }
+body[data-theme]:not(.calorie-over) .record-icon,
+body[data-theme]:not(.calorie-over) .goal-green {
+  background: var(--green-soft);
+  color: var(--green);
+}
+body[data-theme]:not(.calorie-over) .period.active {
+  color: var(--green);
+  box-shadow: 0 1px 5px color-mix(in srgb, var(--green) 16%, transparent);
+}
+body[data-theme]:not(.calorie-over) .theme-option[aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+body[data-theme]:not(.calorie-over) .theme-option[aria-pressed="true"] .theme-check {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.swatch-yellow { background: #fff0bb; }
+.swatch-yellow i { background: #92700b; }
+.swatch-green { background: #d9f0df; }
+.swatch-green i { background: #18754f; }
+.swatch-blue { background: #dce9ff; }
+.swatch-blue i { background: #2d63ae; }
+.swatch-orange { background: #ffe1d0; }
+.swatch-orange i { background: #c2532b; }
